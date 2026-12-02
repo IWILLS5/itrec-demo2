@@ -1,5 +1,5 @@
 # ITREC 新生训练营demo2
-该项目基于MSRA和weibo数据集，bert-base-chinese和hfl/chinese-bert-wwm模型, 在原有模型的基础上添加分类头，以完成ner识别的任务。<br>
+该项目基于MSRA和WEIBO数据集，bert-base-chinese和hfl/chinese-bert-wwm模型, 在原有模型的基础上添加分类头，以完成ner识别的任务。<br>
 具体数据集和demo说明参考仓库：**https://github.com/DMU-ITREC/itrec-nlp-newcomer-guide/tree/main**
 
 ## 环境
@@ -59,7 +59,7 @@ python clean.py
 输入1，
 结果如下：<br>
 ![alt 数据集的 BIO 错误行号](md_images/image-1.png)
-可以看到在weibo的数据集的train.txt和test.txt文件中的实体BIO标签出现错误，且排查后发现错误都是`实体以I-xxx起始，而不是B-xxx`，如下图所示：
+可以看到在WEIBO的数据集的train.txt和test.txt文件中的实体BIO标签出现错误，且排查后发现错误都是`实体以I-xxx起始，而不是B-xxx`，如下图所示：
 ![alt 数据集的 BIO 错误行号](md_images/image-2.png)
 ![alt 数据集的 BIO 错误行号](md_images/image-3.png)
 接下来继续终端输入
@@ -160,7 +160,7 @@ labels.json
     }
 }
 ```
-### weibo
+### WEIBO
 labels2id.json
 ```json
 {
@@ -266,7 +266,7 @@ labels.json
 - bbc-dropout0.3(4)和hbwdropout0.3(9)的dropout均大于normal，模型在dropout为0.3时的收敛效果大于0.1，模型的效果略优
 - bbc-epoch10_ES5(5)和hbw-epoch10_ES5(10)的epochs更大，且适当的调高了early stopping，可以观察到拟合效果更优，entity-f1的值略微提高。且查看bbc和hbw的normal的训练图像，可以看到两个模型的训练结果都在提高，所以当epochs为5的时候，模型还未完全收敛
 
-### weibo
+### WEIBO
 | 序号 | 训练 | epochs | EarlyStopping | warmup—ratio | batch | dropout | bert-base-lr | classifier-lr |  dev_entity_f1 | Test Token Loss | test_entity_f1 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | bbc-normal | 5 | 3 | 0.1 | 32 | 0.1 | $2 * 10^{-5}$ | $1 * 10^{-3}$ | 0.6710 | 0.1265 | **0.6075** |
