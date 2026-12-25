@@ -61,7 +61,7 @@ class Datasets(Dataset):
                 if idx is None:
                     label_id.append(self.ignore_index)
                 elif idx != prev_idx:
-                    label_id.append(label[id])
+                    label_id.append(label[idx])
                 else:
                     label_id.append(self.ignore_index)
                 prev_idx = idx
