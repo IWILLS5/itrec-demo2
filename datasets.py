@@ -88,7 +88,7 @@ if __name__ == "__main__":
     from transformers import AutoTokenizer
     from utils import args_parse
     from model import Model
-    from evaluationMetrics import EvaluationMetrics
+    from evaluationmetrics import EvaluationMetrics
 
     config, dataset_n, model_n = args_parse()
     data_config = config.data

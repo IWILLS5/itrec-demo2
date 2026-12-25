@@ -11,7 +11,7 @@ import swanlab
 from utils import args_parse, op_parse, seed_init, to_ns
 from model import Model
 from datasets import Datasets
-from evaluationMetrics import EvaluationMetrics
+from evaluationmetrics import EvaluationMetrics
 
 
 class Experiment:
